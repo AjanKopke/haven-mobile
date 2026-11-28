@@ -127,6 +127,13 @@ class GameHandler(
                 else -> set(graphicsOption, graphicsApi.option)
             }
 
+            // Haven: 26.3's transparency shader as GLSL ES allows it (Mali phones crashed at start)
+            runCatching {
+                com.movtery.zalithlauncher.haven.HavenOitFix.packs(
+                    version.getGameDir(), version.getVersionInfo()!!.minecraftVersion,
+                    getAsList("resourcePacks").map { it.trim().removeSurrounding("\"") }
+                )?.let { set("resourcePacks", it) }
+            }
             loadLanguage(version.getVersionInfo()!!.minecraftVersion)
             save()
         }
