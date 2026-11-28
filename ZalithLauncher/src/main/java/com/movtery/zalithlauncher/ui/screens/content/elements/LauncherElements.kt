@@ -301,6 +301,8 @@ fun LaunchGameOperation(
                     return@LaunchedEffect
                 }
 
+                // Haven: the last start's log, before the game screen starts a new one (it empties that file)
+                runCatching { com.movtery.zalithlauncher.haven.HavenRenderGuard.settle() }
                 Renderers.setCurrentRenderer(version.getRenderer())
                 val currentRenderer = Renderers.getCurrentRenderer()
 

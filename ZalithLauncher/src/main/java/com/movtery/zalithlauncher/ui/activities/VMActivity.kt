@@ -466,6 +466,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             eventViewModel = eventViewModel,
             gamepadViewModel = gamepadViewModel,
             exitListener = { exitCode: Int, isSignal: Boolean ->
+                runCatching { com.movtery.zalithlauncher.haven.HavenRenderGuard.settle(report = false) }
                 stopAllService()
                 if (exitCode != 0) {
                     val logPath = withLauncher {

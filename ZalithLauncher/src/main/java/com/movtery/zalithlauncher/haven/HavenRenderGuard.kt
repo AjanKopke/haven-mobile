@@ -24,26 +24,47 @@ import java.io.File
 object HavenRenderGuard {
     /** lines the game logs once it has finished loading textures, so the renderer worked */
     private val LOADED = Regex("-atlas|Sound engine started")
+    /** a crash the error screen already reported */
+    private val CRASHED = Regex("Crash report saved|hs_err_pid|Exception in thread \"main\"")
 
-    private fun prefs() = GlobalContext.getSharedPreferences("haven", Context.MODE_PRIVATE)
+    // the game runs in its own process (":game"): read the file again each time instead of a cached copy
+    @Suppress("DEPRECATION")
+    private fun prefs() = GlobalContext.getSharedPreferences("haven", Context.MODE_PRIVATE or Context.MODE_MULTI_PROCESS)
 
-    /** May MobileGlues be the automatic renderer here? Also settles the result of the last automatic try. */
-    fun mobileGluesAllowed(): Boolean {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) return false
+    /**
+     * Looks at how the last start went. A game that never finished loading and didn't crash either froze (the
+     * player had to close it): that goes to the crash reports with its log, since a freeze sends nothing by itself.
+     * An automatic MobileGlues start that froze makes this phone fall back for good. [report] false: the game
+     * exited by itself (a crash already has its own report), so it didn't freeze.
+     */
+    fun settle(report: Boolean = true) {
         val p = prefs()
-        p.getString("mg_try", null)?.let { marker ->
-            val log = File(marker.substringBeforeLast('|'))
-            val since = marker.substringAfterLast('|').toLongOrNull() ?: 0L
-            val ok = log.lastModified() >= since && runCatching { LOADED.containsMatchIn(log.readText()) }.getOrDefault(false)
-            p.edit().remove("mg_try").putBoolean(if (ok) "mg_ok" else "mg_failed", true).apply()
+        val marker = p.getString("mg_try", null) ?: return
+        p.edit().remove("mg_try").apply()
+        val parts = marker.split('|')
+        val log = File(parts[0])
+        val since = parts.getOrNull(1)?.toLongOrNull() ?: 0L
+        val auto = parts.getOrNull(2) == "auto"
+        val text = if (log.lastModified() >= since) runCatching { log.readText() }.getOrDefault("") else ""
+        val ok = LOADED.containsMatchIn(text)
+        if (auto) p.edit().putBoolean(if (ok) "mg_ok" else "mg_failed", true).apply()
+        if (report && !ok && !CRASHED.containsMatchIn(text)) runCatching {
+            val what = parts.getOrNull(3).orEmpty()
+            HavenCrash.game(GlobalContext, log, "Takıldı: oyun yüklemeyi bitiremedi ($what)" + if (text.isEmpty()) ", günlük yok" else "")
         }
-        return !p.getBoolean("mg_failed", false)
     }
 
-    /** An automatic MobileGlues start is about to run: check on the next launch whether it loaded. */
-    fun trying(gameDir: File) {
+    /** May MobileGlues be the automatic renderer here? */
+    fun mobileGluesAllowed(): Boolean {
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) return false
+        settle()
+        return !prefs().getBoolean("mg_failed", false)
+    }
+
+    /** A game is about to start: [settle] checks on the next launch whether it loaded. */
+    fun started(log: File, renderer: String, mc: String, autoMobileGlues: Boolean) {
         val p = prefs()
-        if (p.getBoolean("mg_ok", false)) return
-        p.edit().putString("mg_try", "${File(gameDir, "logs/latest.log").absolutePath}|${System.currentTimeMillis()}").apply()
+        val auto = if (autoMobileGlues && !p.getBoolean("mg_ok", false)) "auto" else ""
+        p.edit().putString("mg_try", "${log.absolutePath}|${System.currentTimeMillis()}|$auto|$renderer, MC $mc").commit()
     }
 }

@@ -276,9 +276,11 @@ class GameLauncher(
         runCatching { HavenMod.addTo(activity, version, launchArgs) }
         runCatching { com.movtery.zalithlauncher.haven.HavenCrash.played(activity, version.getVersionInfo()?.minecraftVersion ?: "") }
         runCatching {
-            if (version.isRendererAuto() && Renderers.getCurrentRenderer().getUniqueIdentifier() == MobileGluesRenderer.getUniqueIdentifier()) {
-                com.movtery.zalithlauncher.haven.HavenRenderGuard.trying(gameDirPath)
-            }
+            val renderer = Renderers.getCurrentRenderer()
+            com.movtery.zalithlauncher.haven.HavenRenderGuard.started(
+                version.getLatestLog(), renderer.getRendererName(), version.getVersionInfo()?.minecraftVersion ?: "?",
+                version.isRendererAuto() && renderer.getUniqueIdentifier() == MobileGluesRenderer.getUniqueIdentifier()
+            )
         }
         withContext(Dispatchers.IO) { runCatching { HavenPerformance.ensure(version) } }
         withContext(Dispatchers.IO) { runCatching { com.movtery.zalithlauncher.haven.HavenDeps.ensure(version) } }
