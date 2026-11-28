@@ -1,33 +1,33 @@
 {
-  "code": 24,
-  "version": "1.0.23",
-  "created_at": "2026-11-28T17:49:00Z",
+  "code": 25,
+  "version": "1.0.24",
+  "created_at": "2026-11-28T20:33:56Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.23-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.23/HavenMobile-1.0.23-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.24-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.24/HavenMobile-1.0.24-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 189989539
+      "size": 189994351
     },
     {
-      "file_name": "HavenMobile-1.0.23-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.23/HavenMobile-1.0.23-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.24-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.24/HavenMobile-1.0.24-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 181542064
+      "size": 181546856
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.23: a start that never finished loading sends a freeze report on the next start; render guard reads the launcher's own game log"
+    "markdown": "1.0.24: Minecraft 26.3 starts on Mali phones: a resource pack rewrites the new transparency shader with constant output indices (GLSL ES does not allow indexing fragment outputs with a loop variable)"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.23: a start that never finished loading sends a freeze report on the next start; render guard reads the launcher's own game log"
+      "markdown": "1.0.24: Minecraft 26.3 starts on Mali phones: a resource pack rewrites the new transparency shader with constant output indices (GLSL ES does not allow indexing fragment outputs with a loop variable)"
     },
     {
       "language": "en",
-      "markdown": "1.0.23: a start that never finished loading sends a freeze report on the next start; render guard reads the launcher's own game log"
+      "markdown": "1.0.24: Minecraft 26.3 starts on Mali phones: a resource pack rewrites the new transparency shader with constant output indices (GLSL ES does not allow indexing fragment outputs with a loop variable)"
     }
   ]
 }
