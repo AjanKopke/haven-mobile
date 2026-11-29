@@ -176,6 +176,7 @@ fun microsoftLogin(
         onError = { th ->
             if (th !is CancellationException) {
                 Logger.error(TAG, "Microsoft account login failed", th)
+                com.movtery.zalithlauncher.haven.HavenCrash.login(context, "Microsoft", th)
             }
             when (th) {
                 is HttpRequestTimeoutException -> androidText(R.string.account_logging_time_out)

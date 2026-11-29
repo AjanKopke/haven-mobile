@@ -75,6 +75,7 @@ object HavenAccount {
                     ?.let { AccountsManager.setCurrentAccount(it) } ?: localLogin(name, null)
                 toast(context, if (haven.isNotEmpty()) "Haven hesabın: $haven · oyundaki adın: $name" else "Google ile girildi: $name")
             } catch (e: Exception) {
+                HavenCrash.login(context, "Google", e)
                 toast(context, e.message ?: "Google girişi başarısız")
             } finally {
                 running = false

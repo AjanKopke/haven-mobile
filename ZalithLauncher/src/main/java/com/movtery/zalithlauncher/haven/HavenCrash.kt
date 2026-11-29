@@ -55,6 +55,10 @@ object HavenCrash {
     /** Launcher crash: the stack trace as it is. */
     fun launcher(context: Context, trace: String) = send(context, trace, "Başlatıcı")
 
+    /** A failed sign-in (players said "it doesn't log in" and nothing reached us): the error only, never the account. */
+    fun login(context: Context, method: String, error: Throwable) =
+        send(context, "Giriş başarısız ($method): ${error::class.simpleName}: ${error.message ?: ""}".take(600), "Giriş")
+
     /**
      * Game crash: the end of the log, led by the first line that names a cause so the site can tell crashes apart.
      * A native signal leads with itself; "Could not create the Java Virtual Machine" keeps the JVM's reason with it.
