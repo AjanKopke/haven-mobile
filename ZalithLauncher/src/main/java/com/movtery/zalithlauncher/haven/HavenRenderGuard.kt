@@ -10,6 +10,8 @@
 
 package com.movtery.zalithlauncher.haven
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.os.Build
 import com.movtery.zalithlauncher.context.GlobalContext
@@ -36,6 +38,8 @@ object HavenRenderGuard {
      * player had to close it): that goes to the crash reports with its log, since a freeze sends nothing by itself.
      * An automatic MobileGlues start that froze makes this phone fall back for good. [report] false: the game
      * exited by itself (a crash already has its own report), so it didn't freeze.
+     * A game that loaded and then vanished without a crash log was closed by Android: that is reported too, and
+     * [takeMessage] tells the player why.
      */
     fun settle(report: Boolean = true) {
         val p = prefs()
@@ -51,6 +55,39 @@ object HavenRenderGuard {
         if (report && !ok && !CRASHED.containsMatchIn(text)) runCatching {
             val what = parts.getOrNull(3).orEmpty()
             HavenCrash.game(GlobalContext, log, "Takıldı: oyun yüklemeyi bitiremedi ($what)" + if (text.isEmpty()) ", günlük yok" else "")
+        }
+        if (!report || !ok || CRASHED.containsMatchIn(text)) return
+        val (why, memory) = killedBy(since) ?: return
+        runCatching { HavenCrash.game(GlobalContext, log, "Kapatıldı: Android oyunu durdurdu ($why, ${parts.getOrNull(3).orEmpty()})") }
+        val say = if (memory) "Oyun geçen sefer telefonun belleği yetmediği için Android tarafından kapatıldı. " +
+            "Ağır modları (Iris, shader, Litematica gibi) kaldır, görüş mesafesini düşür ve oynarken diğer uygulamaları kapat."
+        else "Oyun geçen sefer Android tarafından kapatıldı ($why). Sorunu inceliyoruz."
+        p.edit().putString("kill_msg", say).apply()
+    }
+
+    /** What [settle] found to tell the player about the last game, once. */
+    fun takeMessage(): String? = prefs().run { getString("kill_msg", null)?.also { edit().remove("kill_msg").apply() } }
+
+    /**
+     * Why Android ended the last game process ([ApplicationExitInfo], Android 11+): the reason in words and whether
+     * it was for memory. Null for a normal exit, the player swiping it away, or an older Android.
+     */
+    private fun killedBy(since: Long): Pair<String, Boolean>? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val am = GlobalContext.getSystemService(ActivityManager::class.java) ?: return null
+        val e = am.getHistoricalProcessExitReasons(GlobalContext.packageName, 0, 10)
+            .firstOrNull { it.processName.endsWith(":game") && it.timestamp >= since } ?: return null
+        val mb = "${e.pss / 1024} MB"
+        val desc = e.description?.take(80)?.let { ", $it" }.orEmpty()
+        return when (e.reason) {
+            ApplicationExitInfo.REASON_LOW_MEMORY -> "bellek yetmedi, $mb$desc" to true
+            // phones that can't report a low-memory kill show it as SIGKILL
+            ApplicationExitInfo.REASON_SIGNALED -> "sinyal ${e.status}, $mb$desc" to (e.status == 9)
+            ApplicationExitInfo.REASON_CRASH_NATIVE -> "yerel çökme, $mb$desc" to false
+            ApplicationExitInfo.REASON_ANR -> "yanıt vermedi, $mb$desc" to false
+            ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "çok kaynak kullandı, $mb$desc" to true
+            ApplicationExitInfo.REASON_OTHER -> "başka sebep, $mb$desc" to false
+            else -> null
         }
     }
 

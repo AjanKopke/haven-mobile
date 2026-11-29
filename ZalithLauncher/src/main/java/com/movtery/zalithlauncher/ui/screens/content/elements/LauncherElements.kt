@@ -303,6 +303,9 @@ fun LaunchGameOperation(
 
                 // Haven: the last start's log, before the game screen starts a new one (it empties that file)
                 runCatching { com.movtery.zalithlauncher.haven.HavenRenderGuard.settle() }
+                runCatching { com.movtery.zalithlauncher.haven.HavenRenderGuard.takeMessage() }.getOrNull()?.let {
+                    android.widget.Toast.makeText(com.movtery.zalithlauncher.context.GlobalContext, it, android.widget.Toast.LENGTH_LONG).show()
+                }
                 Renderers.setCurrentRenderer(version.getRenderer())
                 val currentRenderer = Renderers.getCurrentRenderer()
 
