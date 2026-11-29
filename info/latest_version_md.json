@@ -1,33 +1,33 @@
 {
-  "code": 30,
-  "version": "1.0.29",
-  "created_at": "2026-11-29T16:41:00Z",
+  "code": 31,
+  "version": "1.0.30",
+  "created_at": "2026-11-29T17:15:28Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.29-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.29/HavenMobile-1.0.29-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.30-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.30/HavenMobile-1.0.30-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 193296659
+      "size": 193296859
     },
     {
-      "file_name": "HavenMobile-1.0.29-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.29/HavenMobile-1.0.29-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.30-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.30/HavenMobile-1.0.30-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 184849180
+      "size": 184849380
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.29: bundle Haven mod 2.15.5 (GPU check no longer aborts the JVM without a GL context)"
+    "markdown": "1.0.30: disable RSLS on Android (desktop libc), fetch Kotlin for mods using its adapter"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.29: bundle Haven mod 2.15.5 (GPU check no longer aborts the JVM without a GL context)"
+      "markdown": "1.0.30: disable RSLS on Android (desktop libc), fetch Kotlin for mods using its adapter"
     },
     {
       "language": "en",
-      "markdown": "1.0.29: bundle Haven mod 2.15.5 (GPU check no longer aborts the JVM without a GL context)"
+      "markdown": "1.0.30: disable RSLS on Android (desktop libc), fetch Kotlin for mods using its adapter"
     }
   ]
 }
