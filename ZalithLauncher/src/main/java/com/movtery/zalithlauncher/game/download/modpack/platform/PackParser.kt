@@ -44,6 +44,7 @@ interface PackParser {
  * 启动器所有支持的整合包格式解析器
  */
 val ALL_PACK_PARSER = listOf(
+    HavenProfilePackParser,
     CurseForgePackParser,
     ModrinthPackParser,
     MultiMCPackParser,

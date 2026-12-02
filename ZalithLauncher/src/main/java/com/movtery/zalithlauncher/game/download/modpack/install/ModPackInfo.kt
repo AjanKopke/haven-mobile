@@ -83,28 +83,28 @@ suspend fun Pair<ModLoader, String>.retrieveLoader(
     when (loader) {
         ModLoader.FORGE -> {
             ForgeVersions.fetchForgeList(gameVersion)?.find {
-                it.versionName == version
+                version.isBlank() || it.versionName == version
             }?.let { forgeVersion ->
                 pasteGameInfo(gameInfo.copy(forge = forgeVersion))
             }
         }
         ModLoader.NEOFORGE -> {
             NeoForgeVersions.fetchNeoForgeList(gameVersion = gameVersion)?.find {
-                it.versionName == version
+                version.isBlank() || it.versionName == version
             }?.let { neoforgeVersion ->
                 pasteGameInfo(gameInfo.copy(neoforge = neoforgeVersion))
             }
         }
         ModLoader.FABRIC -> {
             FabricVersions.fetchFabricLoaderList(gameVersion)?.find {
-                it.version == version
+                version.isBlank() || it.version == version
             }?.let { fabricVersion ->
                 pasteGameInfo(gameInfo.copy(fabric = fabricVersion))
             }
         }
         ModLoader.QUILT -> {
             QuiltVersions.fetchQuiltLoaderList(gameVersion)?.find {
-                it.version == version
+                version.isBlank() || it.version == version
             }?.let { quiltVersion ->
                 pasteGameInfo(gameInfo.copy(quilt = quiltVersion))
             }

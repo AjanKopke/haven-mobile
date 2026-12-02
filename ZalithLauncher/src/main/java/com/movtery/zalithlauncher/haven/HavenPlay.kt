@@ -246,8 +246,7 @@ object HavenPlay {
                     "forge" -> deps.put("forge", manifest.loaderVersion ?: "")
                     "neoforge" -> deps.put("neoforge", manifest.loaderVersion ?: "")
                 }
-                // no loader version from an old host: any Fabric is fine, the importer picks the newest
-                if (deps.optString("fabric-loader") == "") deps.remove("fabric-loader")
+                // no loader version from an old host: retrieveLoader picks the newest for this game version
                 val index = JSONObject()
                     .put("game", "minecraft").put("formatVersion", 1).put("versionId", manifest.key)
                     .put("name", name).put("summary", "${friend ?: "Arkadaşının"} dünyası (Haven Play)")

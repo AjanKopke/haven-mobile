@@ -302,7 +302,7 @@
     <string name="import_modpack_task_extract_files">Mod Paketi Dosyalarını Çıkar</string>
     <string name="import_modpack_task_extract_files_and_schedule_download">İndirilenleri çıkar ve hazırla</string>
     <string name="import_modpack_not_supported_title">Desteklenmeyen Modpack</string>
-    <string name="import_modpack_not_supported_formats">Bu modpack formatı desteklenmiyor.Deateklenen formatlar :</string>
+    <string name="import_modpack_not_supported_formats">Bu modpack formatı desteklenmiyor. Desteklenen formatlar (ve bilgisayardaki Haven Client’tan dışa aktarılan profil):</string>
     <string name="import_modpack_not_supported_text1">Başlatıcı, aşağıdaki nedenlerden dolayı bu mod paketini içe aktaramıyor:</string>
     <string name="import_modpack_not_supported_text2">1. Mod paketi bozuk, paketten çıkarılamıyor veya ayrıştırılamıyor (çözümlenemiyor)</string>
     <string name="import_modpack_not_supported_text3">2. Seçilen dosya sıkıştırılmış bir arşiv olmayabilir</string>
