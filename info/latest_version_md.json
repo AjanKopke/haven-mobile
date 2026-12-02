@@ -1,33 +1,33 @@
 {
-  "code": 32,
-  "version": "1.0.31",
-  "created_at": "2026-12-01T20:58:27Z",
+  "code": 33,
+  "version": "1.0.32",
+  "created_at": "2026-12-02T14:34:14Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.31-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.31/HavenMobile-1.0.31-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.32-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.32/HavenMobile-1.0.32-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 193302167
+      "size": 193304331
     },
     {
-      "file_name": "HavenMobile-1.0.31-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.31/HavenMobile-1.0.31-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.32-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.32/HavenMobile-1.0.32-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 184854664
+      "size": 184856852
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.31: bundle Haven mod 2.15.6 (a HUD widget slowing the game to a crawl turns itself off)"
+    "markdown": "1.0.32: import Haven Client PC profiles (.nova.zip), newest loader when a pack leaves its version blank"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.31: bundle Haven mod 2.15.6 (a HUD widget slowing the game to a crawl turns itself off)"
+      "markdown": "1.0.32: import Haven Client PC profiles (.nova.zip), newest loader when a pack leaves its version blank"
     },
     {
       "language": "en",
-      "markdown": "1.0.31: bundle Haven mod 2.15.6 (a HUD widget slowing the game to a crawl turns itself off)"
+      "markdown": "1.0.32: import Haven Client PC profiles (.nova.zip), newest loader when a pack leaves its version blank"
     }
   ]
 }
