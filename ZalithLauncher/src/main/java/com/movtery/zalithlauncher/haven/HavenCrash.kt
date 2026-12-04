@@ -86,7 +86,8 @@ object HavenCrash {
     /** First lines of the crash report or hs_err file the log points to (description, exception, stack). */
     private fun reportHead(tail: String): String? {
         val path = Regex("Crash report saved to:\\s*(?:#@!@#\\s*)?(\\S.*?\\.txt)").find(tail)?.groupValues?.get(1)
-            ?: Regex("(/\\S*hs_err_pid\\d+\\.log)").find(tail)?.groupValues?.get(1)
+            // profile folders have spaces ("Haven Play 26.3 5cc0"): the whole path up to hs_err on its line
+            ?: Regex("(/[^\\n]*?hs_err_pid\\d+\\.log)").find(tail)?.groupValues?.get(1)
             ?: return null
         return runCatching {
             File(path.trim()).bufferedReader().use { r -> r.lineSequence().filter { it.isNotBlank() }.take(60).joinToString("\n") }
