@@ -46,6 +46,11 @@ import com.movtery.zalithlauncher.game.account.yggdrasil.findUsing
 import com.movtery.zalithlauncher.game.account.yggdrasil.getPlayerProfile
 import com.movtery.zalithlauncher.game.account.yggdrasil.getSkinModel
 import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
+import com.movtery.zalithlauncher.path.createOkHttpClientBuilder
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.HttpTimeout
+import java.util.concurrent.TimeUnit
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.httpPostJson
@@ -92,6 +97,22 @@ private const val TENANT = "/consumers"
  * 网络环境较差时，偶发的失败不应中断登录，但持续失败说明网络不可用，应提前放弃
  */
 private const val MAX_CONSECUTIVE_POLL_FAILURES = 5
+
+/**
+ * Haven: the device-code poll has its own client. With the shared client's 10 s call timeout (and OkHttp's silent
+ * retry of a failed connection) a slow phone connection lost Microsoft's answer after the code was already redeemed;
+ * the next poll then got "device_code has already been used" (invalid_grant) and the sign-in failed every time.
+ */
+private val POLL_CLIENT by lazy {
+    HttpClient(OkHttp) {
+        install(HttpTimeout) { requestTimeoutMillis = 45_000 }
+        engine {
+            preconfigured = createOkHttpClientBuilder {
+                it.callTimeout(45, TimeUnit.SECONDS).readTimeout(40, TimeUnit.SECONDS).retryOnConnectionFailure(false)
+            }.build()
+        }
+    }
+}
 
 const val MICROSOFT_AUTH_URL = "https://login.microsoftonline.com"
 const val LIVE_AUTH_URL = "https://login.live.com"
@@ -146,7 +167,7 @@ suspend fun getTokenResponse(
 
         try {
             val (httpResponse, responseBody) = withContext(context) {
-                val response = GLOBAL_CLIENT.submitFormRequest(
+                val response = POLL_CLIENT.submitFormRequest(
                     url = tokenUrl,
                     formParameters = Parameters.build {
                         append("grant_type", "urn:ietf:params:oauth:grant-type:device_code")

@@ -333,7 +333,9 @@ private fun microsoftErrorText(th: KtorResponseException): AndroidStringText {
         "expired_token" -> "Kodun süresi doldu. Tekrar dene ve kodu 15 dakika içinde microsoft.com/link sayfasına gir."
         "access_denied", "authorization_declined" -> "Microsoft sayfasında izin verilmedi. Tekrar dene ve \"Evet\"e bas."
         "bad_verification_code" -> "Kod yanlış girildi. Tekrar dene ve uygulamadaki kodu aynen yaz."
-        "invalid_grant" -> "Microsoft oturumunun süresi dolmuş. Hesabı kaldırıp Microsoft ile yeniden ekle."
+        // the code was redeemed but the answer got lost on the way (slow connection): a new attempt works
+        "invalid_grant" -> if (text.contains("device_code")) "Bağlantı yavaş olduğu için giriş yarıda kaldı. Tekrar dene, yeni bir kod alacaksın."
+            else "Microsoft oturumunun süresi dolmuş. Hesabı kaldırıp Microsoft ile yeniden ekle."
         else -> null
     }
     Logger.error(TAG, "Microsoft login step failed at $host: ${text.take(600)}")
