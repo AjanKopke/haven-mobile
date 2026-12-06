@@ -190,7 +190,8 @@ suspend fun getTokenResponse(
                     Logger.debug(TAG, "Slowing down polling to ${pollingInterval}ms")
                 }
                 else -> {
-                    if (response["token_type"]?.jsonPrimitive?.content == "Bearer") {
+                    // Haven: login.live.com answers token_type "bearer" (lower case); the exact match ignored every success
+                    if (response["token_type"]?.jsonPrimitive?.content.equals("Bearer", ignoreCase = true)) {
                         Logger.debug(TAG, "Access token successfully retrieved")
                         return@coroutineScope TokenResponse(
                             accessToken = response["access_token"].text(),
