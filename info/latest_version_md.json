@@ -1,33 +1,33 @@
 {
-  "code": 36,
-  "version": "1.0.35",
-  "created_at": "2026-12-06T11:44:52Z",
+  "code": 37,
+  "version": "1.0.36",
+  "created_at": "2026-12-06T13:23:59Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.35-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.35/HavenMobile-1.0.35-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.36-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.36/HavenMobile-1.0.36-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 193306099
+      "size": 193306143
     },
     {
-      "file_name": "HavenMobile-1.0.35-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.35/HavenMobile-1.0.35-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.36-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.36/HavenMobile-1.0.36-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 184858612
+      "size": 184858648
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.35: Microsoft sign-in works: login.live.com returns token_type \"bearer\" in lower case and the exact \"Bearer\" match ignored every successful answer, so the next poll got 'device_code has already been used'"
+    "markdown": "1.0.36: start heap at most 512 MB instead of -Xms = -Xmx, so the game only grows as far as it needs (Redmi Note 13 Pro killed it at ~2.4 GB every time); no ', ,' for a blank exit description"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.35: Microsoft sign-in works: login.live.com returns token_type \"bearer\" in lower case and the exact \"Bearer\" match ignored every successful answer, so the next poll got 'device_code has already been used'"
+      "markdown": "1.0.36: start heap at most 512 MB instead of -Xms = -Xmx, so the game only grows as far as it needs (Redmi Note 13 Pro killed it at ~2.4 GB every time); no ', ,' for a blank exit description"
     },
     {
       "language": "en",
-      "markdown": "1.0.35: Microsoft sign-in works: login.live.com returns token_type \"bearer\" in lower case and the exact \"Bearer\" match ignored every successful answer, so the next poll got 'device_code has already been used'"
+      "markdown": "1.0.36: start heap at most 512 MB instead of -Xms = -Xmx, so the game only grows as far as it needs (Redmi Note 13 Pro killed it at ~2.4 GB every time); no ', ,' for a blank exit description"
     }
   ]
 }
