@@ -342,7 +342,9 @@ abstract class Launcher(
 
         //Add automatically generated args
         val ramAllocationString = ramAllocation.toString()
-        args.add("-Xms${ramAllocationString}M")
+        // Haven: -Xms equal to -Xmx let the heap fill all of it and the game grew to ~2.4 GB, where Xiaomi/Samsung kill it;
+        // a small start heap grows only as far as the game needs
+        args.add("-Xms${minOf(ramAllocation, 512)}M")
         args.add("-Xmx${ramAllocationString}M")
 
         args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")

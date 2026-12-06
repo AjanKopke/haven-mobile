@@ -78,7 +78,7 @@ object HavenRenderGuard {
         val e = am.getHistoricalProcessExitReasons(GlobalContext.packageName, 0, 10)
             .firstOrNull { it.processName.endsWith(":game") && it.timestamp >= since } ?: return null
         val mb = "${e.pss / 1024} MB"
-        val desc = e.description?.take(80)?.let { ", $it" }.orEmpty()
+        val desc = e.description?.takeIf { it.isNotBlank() }?.take(80)?.let { ", $it" }.orEmpty()
         return when (e.reason) {
             ApplicationExitInfo.REASON_LOW_MEMORY -> "bellek yetmedi, $mb$desc" to true
             // phones that can't report a low-memory kill show it as SIGKILL
