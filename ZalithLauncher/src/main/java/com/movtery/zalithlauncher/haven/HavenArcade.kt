@@ -214,8 +214,11 @@ object HavenArcade {
                     zip.closeEntry()
                 }
             }
+            // the import makes the new version the selected one: OYNA keeps opening the player's own profile
+            val before = VersionsManager.currentVersion.value?.getVersionName()
             game = importPack(context, pack, name) ?: error("Minecraft $version kurulamadı")
             pack.delete()
+            if (before != null && before != name) VersionsManager.saveCurrentVersion(before)
         }
 
         val key = "${map.id}@$version"
