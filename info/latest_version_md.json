@@ -1,33 +1,33 @@
 {
-  "code": 41,
-  "version": "1.0.40",
-  "created_at": "2026-12-12T11:37:49Z",
+  "code": 42,
+  "version": "1.0.41",
+  "created_at": "2026-12-12T18:56:09Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.40-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.40/HavenMobile-1.0.40-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.41-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.41/HavenMobile-1.0.41-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 197225371
+      "size": 197225539
     },
     {
-      "file_name": "HavenMobile-1.0.40-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.40/HavenMobile-1.0.40-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.41-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.41/HavenMobile-1.0.41-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 188777832
+      "size": 188778068
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.40: Mini oyunlar (CurseForge maps: one tap installs the map's Minecraft, unpacks the map and opens the game inside it), Haven gold and the daily streak on the phone (the game polls social/poll while it runs, home shows gold and streak), Haven installs answer the version-name question themselves, Zalith's monthly sponsor report no longer pops up"
+    "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.40: Mini oyunlar (CurseForge maps: one tap installs the map's Minecraft, unpacks the map and opens the game inside it), Haven gold and the daily streak on the phone (the game polls social/poll while it runs, home shows gold and streak), Haven installs answer the version-name question themselves, Zalith's monthly sponsor report no longer pops up"
+      "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
     },
     {
       "language": "en",
-      "markdown": "1.0.40: Mini oyunlar (CurseForge maps: one tap installs the map's Minecraft, unpacks the map and opens the game inside it), Haven gold and the daily streak on the phone (the game polls social/poll while it runs, home shows gold and streak), Haven installs answer the version-name question themselves, Zalith's monthly sponsor report no longer pops up"
+      "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
     }
   ]
 }
