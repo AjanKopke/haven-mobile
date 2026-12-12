@@ -231,11 +231,8 @@ class SponsorsViewModel : ViewModel() {
         val lastMonth = operation.dataOrNull()?.lastMonth ?: return
         if (lastMonth.month == SponsorPrefs.lastReportMonth) return
 
-        if (lastMonth.list.isEmpty()) {
-            SponsorPrefs.lastReportMonth = lastMonth.month
-        } else {
-            _ui.update { SponsorsOperation.LastMonth }
-        }
+        // Haven: Zalith's monthly sponsor report (Chinese names, CNY) popped up on every phone once a month; never shown
+        SponsorPrefs.lastReportMonth = lastMonth.month
     }
 
     private fun isFresh(): Boolean {

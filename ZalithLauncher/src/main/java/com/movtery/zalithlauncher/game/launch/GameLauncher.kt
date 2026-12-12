@@ -275,6 +275,7 @@ class GameLauncher(
         // Haven additions never stop a launch: whatever fails here, the game still starts as plain Zalith would
         runCatching { HavenMod.addTo(activity, version, launchArgs) }
         runCatching { com.movtery.zalithlauncher.haven.HavenCrash.played(activity, version.getVersionInfo()?.minecraftVersion ?: "") }
+        runCatching { com.movtery.zalithlauncher.haven.HavenGold.startPlaying("Minecraft " + (version.getVersionInfo()?.minecraftVersion ?: "")) }
         runCatching {
             val renderer = Renderers.getCurrentRenderer()
             com.movtery.zalithlauncher.haven.HavenRenderGuard.started(

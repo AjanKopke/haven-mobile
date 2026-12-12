@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +84,10 @@ fun HavenSimpleHome(
     val hasGame = version?.isValid() == true
     var installing by remember { mutableStateOf(false) }
     var installStatus by remember { mutableStateOf<String?>(null) }
+    var arcade by remember { mutableStateOf(false) }
+    var wallet by remember { mutableStateOf<HavenGold.Wallet?>(null) }
+    LaunchedEffect(account) { wallet = withContext(Dispatchers.IO) { HavenGold.wallet() } }
+    if (arcade) HavenArcadeDialog(onDismiss = { arcade = false })
 
     Row(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
@@ -99,6 +104,14 @@ fun HavenSimpleHome(
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
+                wallet?.let { w ->
+                    Text(
+                        text = "${w.gold} gold" + (if (w.streak > 1) " · ${w.streak} gündür üst üste oynuyorsun" else "") +
+                                " · bugün ${w.today}/${w.cap}. Oynadığın her dakika gold kazandırır, her gün oynarsan günlük ödül büyür.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
 
                 Step(1, "Hesabın", hasAccount,
                     if (hasAccount) "Oyundaki adın: ${account?.username}" else "Oynamak için önce giriş yap. Google ile girmek Haven hesabı açar: Kullanım Koşulları ve Gizlilik Politikası'nı (havenclient.net/gizlilik) kabul etmiş olursun, 13 yaşından büyük olmalısın. Daha küçüksen \"Başka yolla gir\" ile sadece bir isim seç."
@@ -126,8 +139,10 @@ fun HavenSimpleHome(
                                 scope.launch {
                                     try {
                                         val (pack, name) = HavenQuickStart.pack(context) { installStatus = it }
-                                        installStatus = "Kuruluyor: $name. Bitince OYNA'ya bas."
-                                        (context as? MainActivity)?.modpackImportViewModel?.import(context, Uri.fromFile(pack))
+                                        installStatus = "Kuruluyor: $name…"
+                                        val done = HavenArcade.importPack(context, pack, name)
+                                        if (done != null) VersionsManager.saveCurrentVersion(done.getVersionName())
+                                        installStatus = if (done != null) "Hazır: $name. OYNA'ya bas." else "Kurulum bitmedi, tekrar dene"
                                     } catch (e: Exception) {
                                         installStatus = e.message ?: "Kurulamadı, internetini kontrol edip tekrar dene"
                                     } finally {
@@ -165,6 +180,20 @@ fun HavenSimpleHome(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(text = "Mini oyunlar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Parkur, bulmaca, lucky block haritaları. Birini seç, Haven kurar ve seni doğrudan haritaya sokar.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Button(enabled = hasAccount, onClick = { arcade = true }) { Text(if (hasAccount) "Haritalara bak" else "Önce giriş yap") }
+                }
+            }
             Text(text = "Arkadaşınla oyna", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(
                 text = "Arkadaşın bilgisayarda Haven Client'ta \"Dünyamı paylaş\"a basınca sana bir kod verir. O kodu buraya yapıştır ve Katıl'a bas.",
