@@ -127,6 +127,9 @@ static jint launchJVM(int margc, char** margv) {
 
    for (int sigid = SIGHUP; sigid < NSIG; sigid++)
    {
+       // Haven: keep bionic's reserved real-time signals (timers, libcore, debuggerd...). Reset to SIG_DFL, libcore's
+       // signal 34 (sent to a thread blocked on a socket another thread closes) killed the whole game mid-play.
+       if (sigid >= __SIGRTMIN && sigid < SIGRTMIN) continue;
        if (sigid == SIGSEGV)
            clean_sa.sa_handler = SIG_IGN;
        else clean_sa.sa_handler = SIG_DFL;

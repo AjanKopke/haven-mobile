@@ -82,10 +82,8 @@ object HavenRenderGuard {
         return when (e.reason) {
             ApplicationExitInfo.REASON_LOW_MEMORY -> "bellek yetmedi, $mb$desc" to true
             // phones that can't report a low-memory kill show it as SIGKILL
-            // Samsung's killer sends 34 instead (A30s: 1.3-1.7 GB of 3.7 GB, each time on a resource reload), so a
-            // game holding over a third of the phone's RAM also counts as memory
-            ApplicationExitInfo.REASON_SIGNALED -> "sinyal ${e.status}, $mb$desc" to
-                (e.status == 9 || e.pss * 1024 * 3 > ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.totalMem)
+            // 34 was not memory: jre_launcher reset libcore's signal 34 to SIG_DFL (fixed in 1.0.38)
+            ApplicationExitInfo.REASON_SIGNALED -> "sinyal ${e.status}, $mb$desc" to (e.status == 9)
             ApplicationExitInfo.REASON_CRASH_NATIVE -> "yerel çökme, $mb$desc" to false
             ApplicationExitInfo.REASON_ANR -> "yanıt vermedi, $mb$desc" to false
             ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "çok kaynak kullandı, $mb$desc" to true
