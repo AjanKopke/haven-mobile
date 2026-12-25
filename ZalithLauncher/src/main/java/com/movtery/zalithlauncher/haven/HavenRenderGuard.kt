@@ -29,6 +29,8 @@ object HavenRenderGuard {
     /** a crash the error screen already reported */
     private val CRASHED = Regex("Crash report saved|hs_err_pid|Exception in thread \"main\"")
 
+    private const val QUIET = "exit0"
+
     // the game runs in its own process (":game"): read the file again each time instead of a cached copy
     @Suppress("DEPRECATION")
     private fun prefs() = GlobalContext.getSharedPreferences("haven", Context.MODE_PRIVATE or Context.MODE_MULTI_PROCESS)
@@ -39,12 +41,14 @@ object HavenRenderGuard {
      * An automatic MobileGlues start that froze makes this phone fall back for good. [report] false: the game
      * exited by itself (a crash already has its own report), so it didn't freeze.
      * A game that loaded and then vanished without a crash log was closed by Android: that is reported too, and
-     * [takeMessage] tells the player why.
+     * [takeMessage] tells the player why. A game that ended with code 0 ([exitedQuietly]) without Minecraft's own
+     * "Stopping!" line closed by itself: reported the same way.
      */
+    @Synchronized
     fun settle(report: Boolean = true) {
         val p = prefs()
         val marker = p.getString("mg_try", null) ?: return
-        p.edit().remove("mg_try").apply()
+        p.edit().remove("mg_try").commit() // the game process is killed right after this: apply() could be lost
         val parts = marker.split('|')
         val log = File(parts[0])
         val since = parts.getOrNull(1)?.toLongOrNull() ?: 0L
@@ -52,17 +56,30 @@ object HavenRenderGuard {
         val text = if (log.lastModified() >= since) runCatching { log.readText() }.getOrDefault("") else ""
         val ok = LOADED.containsMatchIn(text)
         if (auto) p.edit().putBoolean(if (ok) "mg_ok" else "mg_failed", true).apply()
-        if (report && !ok && !CRASHED.containsMatchIn(text)) runCatching {
+        val quiet = parts.getOrNull(4) == QUIET
+        if (quiet && (text.isEmpty() || "Stopping!" in text)) return
+        if (report && !quiet && !ok && !CRASHED.containsMatchIn(text)) runCatching {
             val what = parts.getOrNull(3).orEmpty()
             HavenCrash.game(GlobalContext, log, "Takıldı: oyun yüklemeyi bitiremedi ($what)" + if (text.isEmpty()) ", günlük yok" else "")
         }
-        if (!report || !ok || CRASHED.containsMatchIn(text)) return
+        if (!report || !(ok || quiet) || CRASHED.containsMatchIn(text)) return
+        if (quiet) {
+            runCatching { HavenCrash.game(GlobalContext, log, "Kapandı: oyun hata vermeden kendiliğinden kapandı (kod 0, ${parts.getOrNull(3).orEmpty()})") }
+            p.edit().putString("kill_msg", "Oyun geçen sefer kendiliğinden kapandı. Sorunu inceliyoruz.").apply()
+            return
+        }
         val (why, memory) = killedBy(since) ?: return
         runCatching { HavenCrash.game(GlobalContext, log, "Kapatıldı: Android oyunu durdurdu ($why, ${parts.getOrNull(3).orEmpty()})") }
         val say = if (memory) "Oyun geçen sefer telefonun belleği yetmediği için Android tarafından kapatıldı. " +
             "Ağır modları (Iris, shader, Litematica gibi) ve kaynak paketlerini azalt, görüş mesafesini düşür ve oynarken diğer uygulamaları kapat."
         else "Oyun geçen sefer Android tarafından kapatıldı ($why). Sorunu inceliyoruz."
         p.edit().putString("kill_msg", say).apply()
+    }
+
+    /** The game ended with code 0: a normal quit, or a silent one. [settle] decides once the log is complete. */
+    fun exitedQuietly() {
+        val p = prefs()
+        p.getString("mg_try", null)?.let { p.edit().putString("mg_try", "$it|$QUIET").commit() }
     }
 
     /** What [settle] found to tell the player about the last game, once. */
@@ -87,6 +104,8 @@ object HavenRenderGuard {
             ApplicationExitInfo.REASON_CRASH_NATIVE -> "yerel çökme, $mb$desc" to false
             ApplicationExitInfo.REASON_ANR -> "yanıt vermedi, $mb$desc" to false
             ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "çok kaynak kullandı, $mb$desc" to true
+            ApplicationExitInfo.REASON_EXIT_SELF -> "kendi çıktı, kod ${e.status}, $mb$desc" to false
+            ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "bağlı süreç öldü, $mb$desc" to false
             ApplicationExitInfo.REASON_OTHER -> "başka sebep, $mb$desc" to false
             else -> null
         }

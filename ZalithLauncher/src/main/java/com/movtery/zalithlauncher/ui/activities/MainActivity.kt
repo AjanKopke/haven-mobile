@@ -48,6 +48,7 @@ import com.movtery.zalithlauncher.filemanager.FileManagerLauncher
 import com.movtery.zalithlauncher.filemanager.events.FileManagerEvent
 import com.movtery.zalithlauncher.filemanager.events.FileManagerEventRegistrar
 import com.movtery.zalithlauncher.game.control.ControlManager
+import com.movtery.zalithlauncher.game.download.jvm_server.listBlockingProcesses
 import com.movtery.zalithlauncher.game.path.getVersionsHome
 import com.movtery.zalithlauncher.game.plugin.PluginLoader
 import com.movtery.zalithlauncher.game.renderer.Renderers
@@ -117,6 +118,7 @@ import com.movtery.zalithlauncher.viewmodel.SponsorsViewModel
 import com.movtery.zalithlauncher.viewmodel.VulkanCheckerViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -801,6 +803,15 @@ class MainActivity : BaseAppCompatActivity() {
     override fun onResume() {
         super.onResume()
         ControlManager.checkDefaultAndRefresh(this@MainActivity)
+        // Haven: back from a game that vanished: report it and tell the player now, not at the next OYNA
+        lifecycleScope.launch(Dispatchers.IO) {
+            delay(1500) // Android writes the exit reason a moment after the process is gone
+            val message = runCatching {
+                if (listBlockingProcesses(this@MainActivity).isNotEmpty()) return@launch
+                com.movtery.zalithlauncher.haven.HavenRenderGuard.run { settle(); takeMessage() }
+            }.getOrNull() ?: return@launch
+            withContext(Dispatchers.Main) { Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show() }
+        }
     }
 
     @SuppressLint("RestrictedApi")

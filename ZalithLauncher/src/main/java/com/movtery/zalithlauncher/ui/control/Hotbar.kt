@@ -74,7 +74,7 @@ import com.movtery.zalithlauncher.bridge.ZLBridgeStates
 import com.movtery.zalithlauncher.game.keycodes.mapToKeycode
 import com.movtery.zalithlauncher.game.launch.MCOptions
 import com.movtery.zalithlauncher.setting.GameUiSettings
-import com.movtery.zalithlauncher.utils.rememberGameRenderSize
+import com.movtery.zalithlauncher.utils.GameDisplayLayout
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -131,7 +131,7 @@ private val keyList = listOf(
  * 点击、滑动快捷栏，会计算指针处于哪个槽位中，并触发 [sendKeycode] 回调
  *
  * @param isGrabbing 处于鼠标抓获模式下，才会开启判定箱
- * @param displayOffset 游戏画面的黑边偏移，用于对齐自定义分辨率下的快捷栏位置
+ * @param displayLayout where and how large the game picture is on the screen
  */
 @Composable
 fun BoxScope.MinecraftHotbar(
@@ -141,7 +141,7 @@ fun BoxScope.MinecraftHotbar(
     heightPercentage: Float,
     sendKeycode: (key: Int) -> Unit,
     isGrabbing: Boolean = false,
-    displayOffset: IntOffset = IntOffset.Zero,
+    displayLayout: GameDisplayLayout,
     onOccupiedPointer: (PointerId) -> Unit,
     onReleasePointer: (PointerId) -> Unit
 ) {
@@ -154,16 +154,19 @@ fun BoxScope.MinecraftHotbar(
         HotbarRule.Auto -> {
             val optionsChangeKey by MCOptions.refreshKey.collectAsStateWithLifecycle()
             val windowChangeKey by ZLBridgeStates.windowChangeKey.collectAsStateWithLifecycle()
-            val renderSize = rememberGameRenderSize(screenSize)
             LaunchedEffect(
                 isGrabbing, optionsChangeKey, screenSize, density,
-                renderSize, windowChangeKey
+                displayLayout, windowChangeKey
             ) {
-                val guiScale = getMCGuiScale(renderSize.width, renderSize.height)
-                val slotSize = guiScale * 20
+                // Haven: the game draws the bar in its own pixels; at 80% resolution (our default) the screen shows it
+                // 1.25x larger, and a touch box without that missed the outer slots
+                val (renderSize, displaySize) = displayLayout
+                val slotSize = getMCGuiScale(renderSize.width, renderSize.height) * 20f
+                val slotWidth = slotSize * displaySize.width / renderSize.width
+                val slotHeight = slotSize * displaySize.height / renderSize.height
 
                 with(density) {
-                    hotbarSize = DpSize((slotSize * hotbarList.size).toDp(), slotSize.toDp())
+                    hotbarSize = DpSize((slotWidth * hotbarList.size).toDp(), slotHeight.toDp())
                 }
             }
         }
@@ -197,7 +200,7 @@ fun BoxScope.MinecraftHotbar(
             .align(Alignment.BottomCenter)
             .offset {
                 //跟随游戏画面的显示区域，对齐黑边偏移
-                IntOffset(x = 0, y = -displayOffset.y)
+                IntOffset(x = 0, y = -displayLayout.offset.y)
             }
             .then(
                 if (rule == HotbarRule.Custom) Modifier.background(Color.Red.copy(alpha = hotbarUpdateAnim.value))

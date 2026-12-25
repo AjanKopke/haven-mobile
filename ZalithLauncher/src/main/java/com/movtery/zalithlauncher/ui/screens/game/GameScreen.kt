@@ -612,6 +612,8 @@ fun GameScreen(
         onChange = { viewModel.forceCloseState = it },
         onForceClose = {
             Terracotta.setWaiting(false)
+            // Haven: the player closed it, not a silent exit
+            runCatching { com.movtery.zalithlauncher.haven.HavenRenderGuard.settle(report = false) }
             ZLNativeInvoker.jvmExit(0, false)
         },
         text = stringResource(R.string.game_menu_option_force_close_text)
@@ -715,7 +717,7 @@ fun GameScreen(
                     CallbackBridge.sendKeyPress(keycode)
                 },
                 isGrabbing = isGrabbing,
-                displayOffset = displayLayoutState.current.offset,
+                displayLayout = displayLayoutState.current,
                 onOccupiedPointer = { viewModel.occupiedPointers.add(it) },
                 onReleasePointer = { viewModel.occupiedPointers.remove(it) }
             )

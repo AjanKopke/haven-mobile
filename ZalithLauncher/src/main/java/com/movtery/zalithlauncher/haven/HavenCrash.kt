@@ -31,8 +31,8 @@ object HavenCrash {
     private val CAUSE = Regex("(Exception|Error|FATAL|SIGSEGV|SIGABRT|Caused by|Could not reserve|Out of memory|OutOfMemory)")
     /** lines every game prints that never cause a crash (offline accounts can't reach Realms) */
     private val HARMLESS = Regex("(Realms|SignedJWT|authorize you|Failed to fetch user properties|Narrator)", RegexOption.IGNORE_CASE)
-    /** "JVM ölümcül sinyal 6" and friends: the game died in native code, the Java log can't name a cause */
-    private val NATIVE = Regex("(sinyal|signal)", RegexOption.IGNORE_CASE)
+    /** "JVM ölümcül sinyal 6" and friends: the game died in native code, the Java log can't name a cause (nor when the game vanished) */
+    private val NATIVE = Regex("(sinyal|signal|^Kapatıldı|^Kapandı)", RegexOption.IGNORE_CASE)
 
     /**
      * "A game started" for the admin statistics (mobile players per day): a random id made once per install and the
