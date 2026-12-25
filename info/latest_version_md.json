@@ -1,33 +1,33 @@
 {
-  "code": 42,
-  "version": "1.0.41",
-  "created_at": "2026-12-12T18:56:09Z",
+  "code": 43,
+  "version": "1.0.42",
+  "created_at": "2026-12-25T21:37:04Z",
   "files": [
     {
-      "file_name": "HavenMobile-1.0.41-arm64-v8a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.41/HavenMobile-1.0.41-arm64-v8a.apk",
+      "file_name": "HavenMobile-1.0.42-arm64-v8a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.42/HavenMobile-1.0.42-arm64-v8a.apk",
       "arch": "arm64",
-      "size": 197225539
+      "size": 199569981
     },
     {
-      "file_name": "HavenMobile-1.0.41-armeabi-v7a.apk",
-      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.41/HavenMobile-1.0.41-armeabi-v7a.apk",
+      "file_name": "HavenMobile-1.0.42-armeabi-v7a.apk",
+      "uri": "https://github.com/AjanKopke/haven-mobile/releases/download/v1.0.42/HavenMobile-1.0.42-armeabi-v7a.apk",
       "arch": "arm",
-      "size": 188778068
+      "size": 191122186
     }
   ],
   "default_body": {
     "language": "tr",
-    "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
+    "markdown": "1.0.42:\n- Hotbar'da dokunduğun kutu artık doğru seçiliyor (ilk ve son kutu bazı telefonlarda basılmıyordu)\n- Oyun hata göstermeden kapanırsa Haven sana söylüyor ve bize bildiriyor\n- Haven modu 2.23.0: yeni oyun içi arayüz, mini harita, FPS iyileştirmeleri, kendi nişangâhın, Minecraft 26.4 ve 26.4.1\n- Güncelleme denetimi, GitHub yoğunken de çalışıyor"
   },
   "bodies": [
     {
       "language": "tr",
-      "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
+      "markdown": "1.0.42:\n- Hotbar'da dokunduğun kutu artık doğru seçiliyor (ilk ve son kutu bazı telefonlarda basılmıyordu)\n- Oyun hata göstermeden kapanırsa Haven sana söylüyor ve bize bildiriyor\n- Haven modu 2.23.0: yeni oyun içi arayüz, mini harita, FPS iyileştirmeleri, kendi nişangâhın, Minecraft 26.4 ve 26.4.1\n- Güncelleme denetimi, GitHub yoğunken de çalışıyor"
     },
     {
       "language": "en",
-      "markdown": "1.0.41: installing a Mini oyunlar map's Minecraft no longer makes it the selected version (OYNA on the home page kept opening the plain map profile instead of the player's own)"
+      "markdown": "1.0.42:\n- Hotbar'da dokunduğun kutu artık doğru seçiliyor (ilk ve son kutu bazı telefonlarda basılmıyordu)\n- Oyun hata göstermeden kapanırsa Haven sana söylüyor ve bize bildiriyor\n- Haven modu 2.23.0: yeni oyun içi arayüz, mini harita, FPS iyileştirmeleri, kendi nişangâhın, Minecraft 26.4 ve 26.4.1\n- Güncelleme denetimi, GitHub yoğunken de çalışıyor"
     }
   ]
 }
